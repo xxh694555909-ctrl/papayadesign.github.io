@@ -1,145 +1,379 @@
-import React from 'react';
-import { Instagram, Twitter, Linkedin, Zap } from 'lucide-react';
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAPAYA VISUAL DESIGN | 视觉战略与品牌设计</title>
+    
+    <!-- SEO 优化 -->
+    <meta name="description" content="PAPAYA DESIGN - 一名专注于品牌视觉、数字体验与 3D 渲染的跨学科设计师作品集。">
+    <meta name="keywords" content="设计师作品集, 品牌设计, 视觉设计, Papaya Design, UI/UX">
+    <meta name="author" content="Papaya Design">
 
-const App = () => {
-  return (
-    <div className="min-h-screen bg-[#fcfcfc] text-black font-sans selection:bg-black selection:text-white">
-      {/* 导航栏 */}
-      <nav className="flex justify-between items-center px-6 py-8 md:px-12">
-        <div className="flex items-center gap-2">
-          <Zap size={28} strokeWidth={3} fill="black" />
-        </div>
-        <div className="flex gap-8 text-sm font-medium uppercase tracking-widest">
-          <a href="#" className="hover:opacity-50 transition-opacity">海报</a>
-          <a href="#" className="hover:opacity-50 transition-opacity">品牌字体&logo</a>
-          <a href="#" className="hover:opacity-50 transition-opacity">C4D</a>
-          <a href="#" className="hover:opacity-50 transition-opacity">3D动画</a>
-        </div>
-      </nav>
+    <!-- Open Graph / Facebook (社交预览) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PAPAYA VISUAL DESIGN | 作品集">
+    <meta property="og:description" content="平衡战略意图与视觉清晰度，探索现代品牌设计的极限。">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1518998053574-53ee7961a981?q=80&w=800">
 
-      <main className="max-w-7xl mx-auto px-6 md:px-12 pb-24">
-        {/* 英雄部分 */}
-        <section className="mt-20 mb-32 text-center">
-          <h1 className="text-5xl md:text-8xl font-black uppercase leading-none tracking-tighter mb-6">
-            Papaya /<br />VISUAL DESIGN
-          </h1>
-          <p className="max-w-2xl mx-auto text-sm md:text-base font-medium text-gray-800 leading-relaxed">
-            一名独立设计师，专注于品牌视觉与平面设计，拥有多年实战经验
-          </p>
-        </section>
+    <!-- 外部库 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --text-primary: #000000;
+            --text-muted: #666666;
+            --accent-soft: #f5f5f5;
+            --transition-smooth: cubic-bezier(0.2, 1, 0.3, 1);
+        }
 
-        {/* 项目 01: Graphic Design */}
-        <section className="mb-32">
-          <div className="mb-6">
-            <h2 className="text-xl font-bold uppercase tracking-tight">Graphic design</h2>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="aspect-[4/5] bg-[#e5e1da] flex items-center justify-center overflow-hidden border border-black/5 hover:scale-[1.02] transition-transform cursor-pointer">
-              <span className="text-xs uppercase opacity-40">Poster Design 1</span>
-            </div>
-            <div className="aspect-[4/5] bg-[#e5e1da] flex items-center justify-center overflow-hidden border border-black/5 hover:scale-[1.02] transition-transform cursor-pointer">
-              <span className="text-xs uppercase opacity-40">Poster Design 2</span>
-            </div>
-            <div className="aspect-[4/5] bg-[#e5e1da] flex items-center justify-center overflow-hidden border border-black/5 hover:scale-[1.02] transition-transform cursor-pointer">
-              <span className="text-xs uppercase opacity-40">Poster Design 3</span>
-            </div>
-            <div className="aspect-[4/5] bg-[#e5e1da] flex items-center justify-center overflow-hidden border border-black/5 hover:scale-[1.02] transition-transform cursor-pointer">
-              <span className="text-xs uppercase opacity-40">Poster Design 4</span>
-            </div>
-          </div>
-        </section>
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
 
-        {/* 项目 02: Cinema 4D */}
-        <section className="mb-32">
-          <div className="mb-6">
-            <h2 className="text-xl font-bold uppercase tracking-tight">Cinema 4D</h2>
-          </div>
-          <div className="relative w-full aspect-[16/7] bg-[#2d4030] flex items-center justify-center overflow-hidden rounded-sm">
-            <div className="absolute inset-0 grid grid-cols-3 gap-8 p-12 items-center">
-               <div className="flex justify-center">
-                  <div className="w-24 h-24 rounded-full bg-white/20 blur-xl animate-pulse"></div>
-               </div>
-               <div className="col-span-2 flex gap-8 justify-center">
-                  <div className="w-32 h-48 bg-white/10 rounded-2xl border border-white/20 shadow-2xl"></div>
-                  <div className="w-48 h-32 bg-white/10 rounded-2xl border border-white/20 mt-12 shadow-2xl"></div>
-               </div>
-            </div>
-            <span className="z-10 text-white/50 uppercase text-xs tracking-widest">3D Abstract Rendering</span>
-          </div>
-          <p className="mt-4 text-sm text-gray-600">A seamless visual system for a modern technology ecosystem.</p>
-        </section>
+        /* 极致字间距与排版 */
+        .tracking-tighter-extra { letter-spacing: -0.05em; }
+        .tracking-widest-extra { letter-spacing: 0.3em; }
 
-        {/* 项目 03: Logo Design */}
-        <section className="mb-32">
-          <div className="mb-6">
-            <h2 className="text-xl font-bold uppercase tracking-tight">Logo Design</h2>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <div className="aspect-square bg-[#d9d2c5] hover:opacity-80 transition-opacity cursor-pointer"></div>
-            <div className="aspect-square bg-[#c5beb0] hover:opacity-80 transition-opacity cursor-pointer"></div>
-            <div className="aspect-square bg-[#b8b0a2] hover:opacity-80 transition-opacity cursor-pointer"></div>
-            <div className="aspect-square bg-[#d9d2c5] hover:opacity-80 transition-opacity cursor-pointer"></div>
-            
-            <div className="aspect-square bg-[#b8b0a2] hover:opacity-80 transition-opacity cursor-pointer"></div>
-            <div className="aspect-square bg-[#e5e1da] flex items-center justify-center font-serif text-4xl select-none">Aa</div>
-            <div className="aspect-square bg-[#c5beb0] hover:opacity-80 transition-opacity cursor-pointer"></div>
-            <div className="aspect-square bg-[#d9d2c5] hover:opacity-80 transition-opacity cursor-pointer"></div>
-          </div>
-        </section>
+        /* 图片容器优化 */
+        .img-container {
+            background-color: var(--accent-soft);
+            overflow: hidden;
+            position: relative;
+            clip-path: inset(0); /* 提升渲染性能 */
+        }
 
-        {/* 关于和联系方式 */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-16 border-t border-black/10 pt-16">
-          <div>
-            <h2 className="text-lg font-bold uppercase mb-4 tracking-tight">About</h2>
-            <div className="mb-8">
-              <h3 className="text-xs font-bold uppercase mb-2 text-gray-400">Papaya</h3>
-              <p className="text-sm text-gray-700 leading-relaxed max-w-sm">
-                An independent designer, specializing in brand visual design, UI/UX and graphic design, with many years of practical experience.
-My design philosophy is: clarity, restraint, and power. Every piece of work stems from a deep understanding of user needs and the core of the brand.
-              </p>
-            </div>
-          </div>
-          
-          <div className="grid grid-cols-2">
-            <div>
-              <h3 className="text-xs font-bold uppercase mb-4 text-gray-400">Expertise</h3>
-              <ul className="text-sm space-y-2 font-medium">
-                <li>CINEMA 4D</li>
-                <li>LOGO DESIGN</li>
-                <li>TYPOGRAPHY</li>
-                <li>POSTER DESIGN</li>
-                <li>MOTION GRAPHICS</li>
-              </ul>
-            </div>
-            <div className="flex flex-col justify-end items-end md:items-start">
-               {/* 可以在此添加更多信息 */}
-            </div>
-          </div>
-        </section>
-      </main>
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s var(--transition-smooth);
+        }
 
-      {/* 页脚 */}
-      <footer className="px-6 md:px-12 py-12 border-t border-black/5 flex flex-col md:flex-row justify-between items-start md:items-center">
-        <div className="text-3xl font-bold tracking-tighter mb-8 md:mb-0">JS</div>
-        
-        <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-start">
-          <div>
-            <a href="mailto:hello@js.com" className="text-sm font-bold border-b border-black pb-1 hover:opacity-50 transition-opacity">
-            694555909@qq.com
-            </a>
-            <div className="flex gap-4 mt-4">
-              <Instagram size={18} className="cursor-pointer hover:text-gray-500 transition-colors" />
-              <Linkedin size={18} className="cursor-pointer hover:text-gray-500 transition-colors" />
-              <Twitter size={18} className="cursor-pointer hover:text-gray-500 transition-colors" />
-            </div>
-          </div>
-          <p className="text-[10px] uppercase tracking-widest text-gray-400 mt-auto">
-            © 2024 Julianna Silva
-          </p>
-        </div>
-      </footer>
-    </div>
-  );
-};
+        .img-container:hover img {
+            transform: scale(1.04);
+        }
 
-export default App;
+        /* 隐藏滚动条但保留功能 */
+        ::-webkit-scrollbar { width: 0px; }
+
+        /* 动画 */
+        .fade-up {
+            animation: fadeUp 0.8s var(--transition-smooth) forwards;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Aa 块样式 */
+        .font-serif { font-family: 'Times New Roman', serif; }
+
+        /* 手机 Mockup 细节 */
+        .mockup-frame {
+            border: 2px solid #000;
+            border-radius: 1.5rem;
+            padding: 4px;
+            position: relative;
+        }
+        .mockup-frame::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30%;
+            height: 4px;
+            background: #000;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="selection:bg-black selection:text-white">
+
+    <div id="app"></div>
+
+    <script>
+        /**
+         * ==========================================
+         * 核心配置对象 (修改此处即可更新全站)
+         * ==========================================
+         */
+        const CONFIG = {
+            profile: {
+                brand: "PAPAYA DESIGN",
+                name: "PAPAYA",
+                role: "VISUAL DESIGN",
+                bio: "A multidisciplinary designer specializing in branding and digital experiences, balancing strategic intent with visual clarity.",
+                email: "hello@papaya.design",
+                social: ["IG", "BE", "LN"]
+            },
+            projects: [
+                {
+                    id: "01",
+                    title: "PROJECT 01: THE MET REBRAND",
+                    desc: "A timeless visual identity honoring a legendary institution.",
+                    layout: "grid-4",
+                    imgs: [
+                        "https://images.unsplash.com/photo-1518998053574-53ee7961a981?q=80&w=800",
+                        "https://images.unsplash.com/photo-1554907984-15263bfd63bd?q=80&w=800",
+                        "https://images.unsplash.com/photo-1574359411659-15573a2ecf54?q=80&w=800",
+                        "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=800"
+                    ]
+                },
+                {
+                    id: "02",
+                    title: "PROJECT 02: AURA TECH BRANDING",
+                    desc: "A seamless visual system for a modern technology ecosystem.",
+                    layout: "split-hero",
+                    mainImg: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1600"
+                },
+                {
+                    id: "03",
+                    title: "PROJECT 03: VELVET FASHION ID",
+                    desc: "A luxurious brand language for a heritage fashion house.",
+                    layout: "mosaic-5x2",
+                    imgs: [
+                        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=400",
+                        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=400",
+                        "https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=400",
+                        "https://images.unsplash.com/photo-1492691523567-6170f0295dbd?q=80&w=400",
+                        "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=400",
+                        "https://images.unsplash.com/photo-1551029170-12002066d73f?q=80&w=400",
+                        "MOCKUP_PHONE",
+                        "TEXT_AA",
+                        "https://images.unsplash.com/photo-1561998338-13ad7883b10f?q=80&w=400",
+                        "https://images.unsplash.com/photo-1554907984-15263bfd63bd?q=80&w=400"
+                    ]
+                }
+            ],
+            services: ["Web Design", "Visual Identity", "Brand Strategy", "Art Direction", "Motion Graphics", "Web Experience"]
+        };
+
+        // 状态管理
+        let state = {
+            currentPage: 'home',
+            selectedProject: null
+        };
+
+        // 路由导航
+        function navigate(page, data = null) {
+            state.currentPage = page;
+            state.selectedProject = data;
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * 渲染逻辑 - 组件化
+         */
+        const Components = {
+            Navbar: () => `
+                <nav class="flex justify-between items-center px-6 md:px-12 py-8 bg-white/90 backdrop-blur-md z-50 sticky top-0 border-b border-gray-50">
+                    <div onclick="navigate('home')" class="text-xl font-black tracking-tighter cursor-pointer">${CONFIG.profile.brand}</div>
+                    <div class="flex gap-8 text-[11px] font-bold uppercase tracking-[0.2em]">
+                        <button onclick="navigate('home')" class="hover:opacity-40 transition-opacity">About</button>
+                        <button onclick="navigate('works')" class="hover:opacity-40 transition-opacity">Work</button>
+                        <button class="hover:opacity-40 transition-opacity">Services</button>
+                        <button class="hover:opacity-40 transition-opacity">Contact</button>
+                    </div>
+                </nav>
+            `,
+
+            Hero: () => `
+                <header class="pt-24 pb-40 px-6 md:px-12 text-center fade-up">
+                    <h1 class="text-6xl md:text-[95px] font-black uppercase leading-[0.85] tracking-tighter-extra mb-10">
+                        ${CONFIG.profile.name} /<br>${CONFIG.profile.role}
+                    </h1>
+                    <p class="max-w-2xl mx-auto text-sm font-medium leading-relaxed text-gray-500 tracking-tight">
+                        ${CONFIG.profile.bio}
+                    </p>
+                </header>
+            `,
+
+            Project01: (p) => `
+                <div onclick='navigate("detail", ${JSON.stringify(p)})' class="cursor-pointer group fade-up">
+                    <div class="grid grid-cols-4 gap-3 md:gap-5 mb-10">
+                        ${p.imgs.map(img => `
+                            <div class="img-container aspect-[3/4] rounded-sm">
+                                <img src="${img}" alt="Case study" loading="lazy">
+                            </div>
+                        `).join('')}
+                    </div>
+                    <h3 class="text-xl font-black uppercase tracking-tight mb-2">${p.title}</h3>
+                    <p class="text-[13px] font-medium text-gray-400 uppercase tracking-wide">${p.desc}</p>
+                </div>
+            `,
+
+            Project02: (p) => `
+                <div onclick='navigate("detail", ${JSON.stringify(p)})' class="cursor-pointer group fade-up">
+                    <h3 class="text-xl font-black uppercase tracking-tight mb-6">${p.title}</h3>
+                    <div class="flex flex-col md:flex-row gap-6 items-center mb-10">
+                        <div class="w-1/3 flex justify-center py-20 bg-gray-50 rounded-sm">
+                            <div class="w-40 h-40 rounded-full bg-white shadow-xl flex items-center justify-center p-8">
+                                <div class="w-full h-full rounded-full bg-gray-100 border border-gray-200"></div>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-2/3 img-container aspect-[16/8] rounded-sm">
+                            <img src="${p.mainImg}" alt="Case study" loading="lazy">
+                        </div>
+                    </div>
+                    <p class="text-[13px] font-medium text-gray-400 uppercase tracking-wide">${p.desc}</p>
+                </div>
+            `,
+
+            Project03: (p) => `
+                <div onclick='navigate("detail", ${JSON.stringify(p)})' class="cursor-pointer group fade-up">
+                    <h3 class="text-xl font-black uppercase tracking-tight mb-6">${p.title}</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4 mb-10">
+                        ${p.imgs.map(item => {
+                            if(item === 'TEXT_AA') {
+                                return `<div class="aspect-square bg-[#e5e1da] flex items-center justify-center font-serif text-6xl select-none">Aa</div>`;
+                            }
+                            if(item === 'MOCKUP_PHONE') {
+                                return `
+                                    <div class="aspect-square bg-gray-50 flex items-center justify-center p-5">
+                                        <div class="mockup-frame w-full h-full bg-white">
+                                            <div class="w-full h-full bg-gray-100 rounded-lg"></div>
+                                        </div>
+                                    </div>
+                                `;
+                            }
+                            return `<div class="img-container aspect-square rounded-sm"><img src="${item}" alt="Case study" loading="lazy"></div>`;
+                        }).join('')}
+                    </div>
+                    <p class="text-[13px] font-medium text-gray-400 uppercase tracking-wide">${p.desc}</p>
+                </div>
+            `,
+
+            About: () => `
+                <section class="max-w-7xl mx-auto px-6 md:px-12 py-32 border-t border-black grid grid-cols-1 md:grid-cols-12 gap-16">
+                    <div class="md:col-span-8">
+                        <h4 class="text-sm font-black uppercase mb-10 tracking-widest">About ${CONFIG.profile.name}</h4>
+                        <p class="text-[10px] font-bold uppercase text-gray-400 mb-4 tracking-widest-extra">Biography</p>
+                        <p class="text-xl md:text-2xl font-bold leading-tight max-w-lg mb-8">
+                            Global Visual Strategist, With a decade of experience, bringing narratives to life through intentional design.
+                        </p>
+                    </div>
+                    <div class="md:col-span-4">
+                        <p class="text-[10px] font-bold uppercase text-gray-400 mb-6 tracking-widest-extra">Core Services</p>
+                        <ul class="text-[12px] font-bold uppercase space-y-3">
+                            ${CONFIG.services.map(s => `<li class="flex items-center gap-2 underline underline-offset-4">${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                </section>
+            `,
+
+            Footer: () => `
+                <footer class="max-w-7xl mx-auto px-6 md:px-12 py-16 flex flex-col md:flex-row justify-between items-end border-t border-gray-100">
+                    <div class="text-3xl font-black tracking-tighter">${CONFIG.profile.brand}</div>
+                    <div class="text-right">
+                        <a href="mailto:${CONFIG.profile.email}" class="text-[12px] font-bold border-b border-black pb-1 inline-block mb-6 hover:opacity-40 transition-opacity">
+                            ${CONFIG.profile.email}
+                        </a>
+                        <div class="flex gap-6 justify-end mb-6 font-bold text-[10px] tracking-widest">
+                            ${CONFIG.profile.social.map(s => `<span class="cursor-pointer hover:opacity-40 transition-opacity">${s}</span>`).join('')}
+                        </div>
+                        <p class="text-[10px] text-gray-400 uppercase font-black tracking-widest">© ${new Date().getFullYear()} PAPAYA DESIGN LABORATORY</p>
+                    </div>
+                </footer>
+            `
+        };
+
+        // 首页页面
+        function renderHome() {
+            return `
+                <div class="page-home">
+                    ${Components.Hero()}
+                    <section class="max-w-7xl mx-auto px-6 md:px-12 space-y-48 pb-32">
+                        ${Components.Project01(CONFIG.projects[0])}
+                        ${Components.Project02(CONFIG.projects[1])}
+                        ${Components.Project03(CONFIG.projects[2])}
+                    </section>
+                    ${Components.About()}
+                    ${Components.Footer()}
+                </div>
+            `;
+        }
+
+        // 档案列表页面
+        function renderWorks() {
+            return `
+                <div class="fade-up max-w-7xl mx-auto px-6 md:px-12 pt-32 pb-32">
+                    <button onclick="navigate('home')" class="text-[10px] font-black uppercase tracking-widest mb-20 hover:opacity-40 transition-opacity">← BACK TO INDEX</button>
+                    <h2 class="text-7xl md:text-[100px] font-black uppercase mb-32 tracking-tighter leading-none italic">Archives</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-24">
+                        ${CONFIG.projects.map(p => `
+                            <div onclick='navigate("detail", ${JSON.stringify(p)})' class="group cursor-pointer">
+                                <div class="img-container aspect-[16/10] mb-8">
+                                    <img src="${p.layout === 'split-hero' ? p.mainImg : p.imgs[0]}" alt="${p.title}" loading="lazy">
+                                </div>
+                                <h3 class="text-2xl font-black uppercase tracking-tight group-hover:italic transition-all">${p.title}</h3>
+                                <p class="text-sm font-medium text-gray-400 mt-2 uppercase">${p.desc}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                ${Components.Footer()}
+            `;
+        }
+
+        // 详情页面
+        function renderDetail() {
+            const p = state.selectedProject;
+            return `
+                <div class="fade-up max-w-7xl mx-auto px-6 md:px-12 pt-32 pb-32">
+                    <button onclick="navigate('works')" class="text-[10px] font-black uppercase tracking-widest mb-12 hover:opacity-40 transition-opacity">← BACK TO LIST</button>
+                    <h2 class="text-5xl md:text-[80px] font-black uppercase mb-16 tracking-tighter leading-none">${p.title}</h2>
+                    <div class="img-container w-full aspect-[21/9] mb-20 rounded-sm">
+                         <img src="${p.layout === 'split-hero' ? p.mainImg : p.imgs[0]}" alt="Showcase">
+                    </div>
+                    <div class="max-w-3xl">
+                        <p class="text-2xl md:text-3xl font-bold leading-tight mb-16">
+                            ${p.desc} This project explores the intersection of heritage and digital futurism.
+                        </p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-12 pt-16 border-t border-gray-100">
+                            <div>
+                                <p class="text-[10px] font-bold text-gray-400 uppercase mb-3 tracking-widest">Role</p>
+                                <p class="text-sm font-black uppercase italic">Lead Strategist</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-bold text-gray-400 uppercase mb-3 tracking-widest">Year</p>
+                                <p class="text-sm font-black uppercase">2024 — 2026</p>
+                            </div>
+                            <div class="col-span-2">
+                                <p class="text-[10px] font-bold text-gray-400 uppercase mb-3 tracking-widest">Description</p>
+                                <p class="text-sm font-medium leading-relaxed text-gray-500">
+                                    A deep dive into institutional visual identity systems for the modern digital era.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="navigate('home')" class="mt-40 text-sm font-black uppercase tracking-[0.4em] border-b-2 border-black pb-2 hover:opacity-40 transition-opacity">Back to Home</button>
+                </div>
+                ${Components.Footer()}
+            `;
+        }
+
+        // 主渲染入口
+        function renderApp() {
+            const app = document.getElementById('app');
+            let content = Components.Navbar();
+            if (state.currentPage === 'home') content += renderHome();
+            else if (state.currentPage === 'works') content += renderWorks();
+            else if (state.currentPage === 'detail') content += renderDetail();
+            app.innerHTML = content;
+        }
+
+        // 启动
+        window.onload = renderApp;
+    </script>
+</body>
+</html>
