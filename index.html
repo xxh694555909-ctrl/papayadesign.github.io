@@ -123,10 +123,10 @@
                     desc: "A timeless visual identity honoring a legendary institution.",
                     layout: "grid-4",
                     imgs: [
-                        "https://images.unsplash.com/photo-1518998053574-53ee7961a981?q=80&w=800",
-                        "https://images.unsplash.com/photo-1554907984-15263bfd63bd?q=80&w=800",
-                        "https://images.unsplash.com/photo-1574359411659-15573a2ecf54?q=80&w=800",
-                        "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=800"
+                        "https://github.com/xxh694555909-ctrl/picx-images-hosting/raw/master/4_3.7lkjyooeyn.webp",
+                        "https://github.com/xxh694555909-ctrl/picx-images-hosting/raw/master/Gemini_Generated_Image_2zr0p42zr0p42zr0.2dp9bouvzu.webp",
+                        "https://github.com/xxh694555909-ctrl/picx-images-hosting/raw/master/3Gemini_Generated_Image_107h6h107h6h107h.60usz7qohr.webp",
+                        "https://github.com/xxh694555909-ctrl/picx-images-hosting/raw/master/122.73uia3mid1.webp"
                     ]
                 },
                 {
@@ -134,7 +134,7 @@
                     title: "PROJECT 02: AURA TECH BRANDING",
                     desc: "A seamless visual system for a modern technology ecosystem.",
                     layout: "split-hero",
-                    mainImg: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1600"
+                    mainImg: "https://github.com/xxh694555909-ctrl/picx-images-hosting/raw/master/网页设计_画板-1.4jonxgli4o.webp"
                 },
                 {
                     id: "03",
@@ -142,16 +142,16 @@
                     desc: "A luxurious brand language for a heritage fashion house.",
                     layout: "mosaic-5x2",
                     imgs: [
-                        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=400",
-                        "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=400",
-                        "https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=400",
-                        "https://images.unsplash.com/photo-1492691523567-6170f0295dbd?q=80&w=400",
-                        "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=400",
-                        "https://images.unsplash.com/photo-1551029170-12002066d73f?q=80&w=400",
+                        "https://github.com/xxh694555909-ctrl/picx-images-hosting/raw/master/网页设计-02.5trl3s3hp3.webp",
+                        "https://github.com/xxh694555909-ctrl/picx-images-hosting/raw/master/网页设计-03.7lkjyomul4.webp",
+                        "https://github.com/xxh694555909-ctrl/picx-images-hosting/raw/master/网页设计-04.102q7nism1.webp",
+                        "https://github.com/xxh694555909-ctrl/picx-images-hosting/raw/master/网页设计-05.4ubhqm0qje.webp",
+                        "https://github.com/xxh694555909-ctrl/picx-images-hosting/raw/master/网页设计-06.2h8v9emxcr.webp",
+                        "https://github.com/xxh694555909-ctrl/picx-images-hosting/raw/master/网页设计-07.26m1g97oxs.webp",
                         "MOCKUP_PHONE",
                         "TEXT_AA",
-                        "https://images.unsplash.com/photo-1561998338-13ad7883b10f?q=80&w=400",
-                        "https://images.unsplash.com/photo-1554907984-15263bfd63bd?q=80&w=400"
+                        "https://github.com/xxh694555909-ctrl/picx-images-hosting/raw/master/网页设计-10.77e47tejgl.webp",
+                        "https://github.com/xxh694555909-ctrl/picx-images-hosting/raw/master/网页设计-11.4ubhqm0q9z.webp"
                     ]
                 }
             ],
@@ -216,13 +216,8 @@
             Project02: (p) => `
                 <div onclick='navigate("detail", ${JSON.stringify(p)})' class="cursor-pointer group fade-up">
                     <h3 class="text-xl font-black uppercase tracking-tight mb-6">${p.title}</h3>
-                    <div class="flex flex-col md:flex-row gap-6 items-center mb-10">
-                        <div class="w-1/3 flex justify-center py-20 bg-gray-50 rounded-sm">
-                            <div class="w-40 h-40 rounded-full bg-white shadow-xl flex items-center justify-center p-8">
-                                <div class="w-full h-full rounded-full bg-gray-100 border border-gray-200"></div>
-                            </div>
-                        </div>
-                        <div class="w-full md:w-2/3 img-container aspect-[16/8] rounded-sm">
+                    <div class="mb-10">
+                        <div class="w-full img-container aspect-[16/8] rounded-sm">
                             <img src="${p.mainImg}" alt="Case study" loading="lazy">
                         </div>
                     </div>
@@ -236,16 +231,10 @@
                     <div class="grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4 mb-10">
                         ${p.imgs.map(item => {
                             if(item === 'TEXT_AA') {
-                                return `<div class="aspect-square bg-[#e5e1da] flex items-center justify-center font-serif text-6xl select-none">Aa</div>`;
+                                return `<div class="img-container aspect-square rounded-sm"><img src="https://github.com/xxh694555909-ctrl/picx-images-hosting/raw/master/网页设计-09.99twvvd4hv.webp" alt="Case study" loading="lazy"></div>`;
                             }
                             if(item === 'MOCKUP_PHONE') {
-                                return `
-                                    <div class="aspect-square bg-gray-50 flex items-center justify-center p-5">
-                                        <div class="mockup-frame w-full h-full bg-white">
-                                            <div class="w-full h-full bg-gray-100 rounded-lg"></div>
-                                        </div>
-                                    </div>
-                                `;
+                                return `<div class="img-container aspect-square rounded-sm"><img src="https://github.com/xxh694555909-ctrl/picx-images-hosting/raw/master/网页设计-08.7pupx26ma.webp" alt="Case study" loading="lazy"></div>`;
                             }
                             return `<div class="img-container aspect-square rounded-sm"><img src="${item}" alt="Case study" loading="lazy"></div>`;
                         }).join('')}
